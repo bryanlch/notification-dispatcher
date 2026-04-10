@@ -1,0 +1,63 @@
+server:
+  port: 3020
+
+spring:
+  application:
+    name: notification-service
+  
+  threads:
+    virtual:
+      enabled: true
+  
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${KAFKA_GROUP_ID:notification-group}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.notification.domain.model.NotificationEvent
+  
+  mail:
+    host: ${SMTP_HOST:proinsa505.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME}
+    password: ${SMTP_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+notification:
+  kafka:
+    topic: ${KAFKA_TOPIC:notifications}
+    retry:
+      max-attempts: 3
+      backoff-ms: 1000
+  smtp:
+    from: ${SMTP_FROM:no-reply@proinsa-nic.com}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  health:
+    kafka:
+      enabled: true
+
+logging:
+  level:
+    com.notification: DEBUG
+    org.apache.kafka: INFO

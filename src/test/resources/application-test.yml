@@ -1,0 +1,23 @@
+server:
+  port: 3020
+
+spring:
+  application:
+    name: notification-service-test
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: notification-test-group
+
+  mail:
+    host: localhost
+    port: 25
+    username: test
+    password: test
+
+notification:
+  kafka:
+    topic: notifications-test
+  smtp:
+    from: test@example.com
